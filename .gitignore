@@ -7,3 +7,6 @@ _internal/
 Thumbs.db
 desktop.ini
 .vscode/
+
+.vercel
+.env*
