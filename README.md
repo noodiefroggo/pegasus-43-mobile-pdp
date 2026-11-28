@@ -4,7 +4,7 @@ A single-file, no-build prototype of a mobile product page for the Nike Pegasus 
 
 **Live prototype:** <https://nike-pegasus-shoe-launch.vercel.app> on Vercel, deployed on every push to `main`. A mirror is on GitHub Pages at <https://noodiefroggo.github.io/pegasus-43-mobile-pdp/>. Open it on a phone, or in DevTools at 375px wide.
 
-> This is a concept prototype, not affiliated with or endorsed by Nike. The photos, product copy and reviews are placeholders.
+> This is a concept prototype, not affiliated with or endorsed by Nike. The three product photos are AI-generated images of an unbranded shoe, and the reviews are placeholders. The product copy is draft copy written for the prototype, not official Nike text or specs.
 
 | First screen (before launch) | Size sheet (after launch) | Size guide | Loading |
 |---|---|---|---|
@@ -25,7 +25,8 @@ Then open <http://localhost:5175/> with a 375px-wide viewport (in DevTools, choo
 | File | What it is |
 |---|---|
 | `index.html` | The whole prototype: HTML, CSS and JS, with no dependencies |
-| `pegasus-43-stock.json` | Stock data: 26 sizes with price, colorway, stock level and launch date |
+| `pegasus-43-stock.json` | Stock data: 26 sizes with price, colorway, stock level and launch date (snapshot of 8 Dec 2026: 7 low stock, 9 sold out) |
+| `images/` | Hero photos (side, top, outsole), AI-generated in Figma, as 750px and 1200px WebP (17–53 KB each) |
 | `speed-budget.json` | Speed budget for a slow phone: Lighthouse performance ≥ 90, size grid moves 0 px, size buttons ≥ 44 px |
 | [`BUILD_PROMPT.md`](BUILD_PROMPT.md) | The prompt that describes how to build this prototype |
 | `screenshots/` | Images used in this README |
@@ -58,7 +59,7 @@ On a 375 × 667 screen the hero is 267px and the cart bar is 80px.
   - **Sold out:** grey with a diagonal line and disabled. Sold out is shown by shape as well as colour.
   - **Selected:** solid black.
 - **Mis-tap protection:** the gaps between buttons are dead space, and a selection only happens when the finger is released, so scrolling never selects a size. Tapping a size never adds to the cart.
-- **Accessibility:** the sizes are a native radio group, and each one reads in full, for example "Men's 9.5, women's 11, 2 left". Sheets are modal: the page behind them is inert, Escape closes them and focus returns to where it was. Shimmer and transitions turn off when reduced motion is on.
+- **Accessibility:** the sizes are a native radio group, and each one reads in full, for example "Men's 13.5, women's 15, 2 left". Sheets are modal: the page behind them is inert, Escape closes them and focus returns to where it was. Shimmer and transitions turn off when reduced motion is on.
 - **Sticky cart bar:** one 343 × 56 button whose label follows the state:
 
   | State | Button text |
@@ -66,17 +67,17 @@ On a 375 × 667 screen the hero is 267px and the cart bar is 80px.
   | Loading | "Loading sizes" (disabled) |
   | Load failed | "Try again" (retries) |
   | No size chosen | "Select size · $140" (opens the size sheet) |
-  | Size chosen | "Add to Cart · $140" with "M 9.5 / W 11 · Only 2 left" under it |
+  | Size chosen | "Add to Cart · $140" with "M 13.5 / W 15 · Only 2 left" under it |
   | Adding | Spinner |
   | Added | "Added · View cart" |
   | Before launch | "Notify me · Launches 10 Dec" (asks for a size first) |
 - **Size sheet:** the same grid, reachable with the thumb from anywhere on the page. It stays in sync with the page grid and closes with the X, by tapping the backdrop, with Escape or by swiping down.
 - **Before the launch date** (`launch_date` in the stock file) the page assumes no early ordering, so the main action is a launch alert instead of add to cart.
-- **No invented content.** Reviews show "Reviews open at launch", and the photo and copy slots are marked as placeholders.
+- **No invented reviews or numbers.** Reviews show "Reviews open at launch". The hero photos are AI-generated stand-ins with no logos or text. The Details copy is a draft with no weights, drops or other specs, so it can be swapped for approved copy without changing the layout: the description fits in its fixed three lines.
 
 ## Prototype controls
 
-A dashed panel at the bottom of the page switches states. Each setting is also a URL parameter:
+The page has a hidden panel for switching states. Add `?controls=1` to the URL to show it at the bottom of the page. Each setting is also a URL parameter:
 
 | Param | Values |
 |---|---|
@@ -86,12 +87,11 @@ A dashed panel at the bottom of the page switches states. Each setting is also a
 | `add` | `ok`, `fail` (first add or alert fails) |
 | `reviews` | `launch`, `skeleton` |
 | `frame` | `812` (47 / 34 safe areas), `667` (20 / 0), or the device's own |
-| `controls` | `0` hides the panel |
+| `controls` | `1` shows the panel (hidden by default), `open` shows it expanded |
 
 ## Still open
 
-- Product photos, description, specs, fit notes and real reviews.
+- Real product photos to replace the AI-generated ones, and real reviews. Approved copy and specs to replace the draft Details text.
 - Whether early ordering is allowed before launch.
 - Currency: the stock file has no currency, and USD is assumed.
-- `main-photo` is on the first photo placeholder for now. Move it to the `<img>` once a real photo is supplied.
 - The cart bar label moves 8px when "Sizes didn't load" appears under it. It's below the size grid, so the budget doesn't count it.
