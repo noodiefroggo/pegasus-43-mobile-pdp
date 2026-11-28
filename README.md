@@ -1,14 +1,37 @@
+**Live URL:** <https://nike-pegasus-shoe-launch.vercel.app>
+
 # Nike Pegasus 43 – mobile product page prototype (375px)
 
 A single-file, no-build prototype of a mobile product page for the Nike Pegasus 43. It is designed for a 375px-wide screen and stretches to fill any phone up to 480px wide (for example a Galaxy A17 at 412px). The two goals are **zero layout shift while loading** and **key information and actions within thumb reach**.
 
-**Live prototype:** <https://nike-pegasus-shoe-launch.vercel.app> on Vercel, deployed on every push to `main`. A mirror is on GitHub Pages at <https://noodiefroggo.github.io/pegasus-43-mobile-pdp/>. Open it on a phone, or in DevTools at 375px wide.
+The live site is on Vercel and redeploys on every push to `main`. A mirror is on GitHub Pages at <https://noodiefroggo.github.io/pegasus-43-mobile-pdp/>. Open it on a phone, or in DevTools at 375px wide.
 
 > This is a concept prototype, not affiliated with or endorsed by Nike. The three product photos are AI-generated images of an unbranded shoe, and the reviews are placeholders. The product copy is draft copy written for the prototype, not official Nike text or specs.
 
 | First screen (before launch) | Size sheet (after launch) | Size guide | Loading |
 |---|---|---|---|
 | ![First screen](screenshots/01-first-screen.jpg) | ![Size sheet](screenshots/02-size-sheet.jpg) | ![Size guide](screenshots/03-size-guide.jpg) | ![Loading skeleton](screenshots/04-loading.jpg) |
+
+## Lighthouse
+
+**100 performance · 100 accessibility · 100 best practices · 100 SEO**, on the live URL with mobile settings for a slow phone.
+
+![Lighthouse scores: 100 for performance, accessibility, best practices and SEO](lighthouse/scores.png)
+
+| Metric | Result |
+|---|---|
+| First Contentful Paint | 0.9 s |
+| Largest Contentful Paint | 1.1 s |
+| Total Blocking Time | 10 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 1.3 s |
+| Time to Interactive | 1.1 s |
+| Total page weight | 149 KiB |
+
+- **Full report:** [open the HTML report](https://nike-pegasus-shoe-launch.vercel.app/lighthouse/mobile-slow4g.report.html) (served from the live site), or see [`lighthouse/`](lighthouse/) for the HTML and JSON files.
+- **Settings** ([`lighthouse/config.json`](lighthouse/config.json)): Lighthouse 13.6.0, mobile, 375 × 812 at 3x, simulated Slow 4G (150 ms RTT, 1.6 Mbps) and a 4x CPU slowdown. These match the slow-phone profile the speed budget uses.
+- **Run:** 28 Nov 2026, 18:35 UTC, against commit `4d839d8`. The first run scored 96 for best practices and 91 for SEO, because of a missing favicon (a 404 in the console) and no meta description. Both were fixed before this run.
+- **To repeat it:** `npx lighthouse@13.6.0 https://nike-pegasus-shoe-launch.vercel.app/ --config-path=lighthouse/config.json --output=html --output=json --output-path=lighthouse/mobile-slow4g`
 
 ## Run it
 
@@ -30,6 +53,7 @@ Then open <http://localhost:5175/> with a 375px-wide viewport (in DevTools, choo
 | `speed-budget.json` | Speed budget for a slow phone: Lighthouse performance ≥ 90, size grid moves 0 px, size buttons ≥ 44 px |
 | [`BUILD_PROMPT.md`](BUILD_PROMPT.md) | The prompt that describes how to build this prototype |
 | `screenshots/` | Images used in this README |
+| `lighthouse/` | Lighthouse report (HTML and JSON), its config and the score image |
 
 ## Page structure (375 × 812)
 
