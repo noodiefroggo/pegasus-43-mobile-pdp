@@ -1,6 +1,6 @@
 # Nike Pegasus 43 – mobile product page prototype (375px)
 
-A single-file, no-build prototype of a mobile product page for the Nike Pegasus 43. It is designed for a 375px-wide screen. The two goals are **zero layout shift while loading** and **key information and actions within thumb reach**.
+A single-file, no-build prototype of a mobile product page for the Nike Pegasus 43. It is designed for a 375px-wide screen and stretches to fill any phone up to 480px wide (for example a Galaxy A17 at 412px). The two goals are **zero layout shift while loading** and **key information and actions within thumb reach**.
 
 **Live prototype:** <https://nike-pegasus-shoe-launch.vercel.app> on Vercel, deployed on every push to `main`. A mirror is on GitHub Pages at <https://noodiefroggo.github.io/pegasus-43-mobile-pdp/>. Open it on a phone, or in DevTools at 375px wide.
 
@@ -50,6 +50,7 @@ On a 375 × 667 screen the hero is 267px and the cart bar is 80px.
 
 - **Layout is fixed before first paint.** Every loading skeleton uses the same box as the content that replaces it. Name, price and the cart bar are in the HTML, the page uses system fonts so no web font swaps in, and nothing is inserted above existing content. The built-in meter reports a CLS of **0**.
 - **Checked on a slow phone.** On 28 Nov 2026 the page was tested at 375 × 812, 3x, Slow 4G and a 4x CPU slowdown, both locally and live. The size grid's top edge stayed at 492.8px from first paint to fully loaded, including slow and failed stock loads. CLS was 0 and Lighthouse performance was 100. `BUILD_PROMPT.md` describes how to repeat the check.
+- **Fills phones from 360 to 480px wide.** The page, cart bar and sheets share one `--app-max: 480px` cap, so every phone width is filled edge to edge and tablets and desktops get a centred 480px column. Only widths change: the size buttons go from 73px at 360 to 86px at 412 and 90.5px at 430, and heights stay fixed, so a wider screen never moves anything down. It was checked at 360, 375, 412, 430 and 768px with no sideways scroll and a CLS of 0.
 - **The hero uses `svh`, not `vh` or `dvh`**, so it doesn't resize when the mobile browser toolbar collapses. It is 40% of the screen height.
 - **Price is shown once, under the name** (option B): a large `$140` with tax and shipping text beside it. The alternative, price to the right of the name (option A), is kept behind `?price=a` for comparison. Option B costs 36px, so on a 667-tall screen two full rows of sizes show above the cart bar, with the third peeking out.
 - **The colorway is a label under the name.** Price and colorway are the same for every size, so the size buttons carry only the size and its stock status.
